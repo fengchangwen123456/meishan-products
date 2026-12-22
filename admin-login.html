@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="js/static-demo.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理员登录 · 眉山好物</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="眉山好物后台管理员登录页。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">🌱</span>
+        <span class="logo-text">眉山好物<small>东坡故里 · 乡村特产</small></span>
+      </a>
+      <a class="header-back-link" href="index.html">← 返回网站首页</a>
+    </div>
+  </header>
+
+  <main id="loginApp" v-cloak>
+    <section class="login-section">
+      <div class="container">
+        <div class="login-card">
+          <div class="login-head">
+            <span class="login-icon">🔐</span>
+            <h1>管理员登录</h1>
+            <p>后台数据分析看板包含用户提交明细，需验证身份后访问</p>
+          </div>
+
+          <form @submit.prevent="submitLogin" novalidate>
+            <div class="field">
+              <label for="adminUser">管理员账号</label>
+              <input type="text" id="adminUser" autocomplete="username" placeholder="请输入账号" v-model="username">
+            </div>
+
+            <div class="field">
+              <label for="adminPass">登录密码</label>
+              <div class="password-wrap">
+                <input :type="showPassword ? 'text' : 'password'" id="adminPass" autocomplete="current-password" placeholder="请输入密码" v-model="password">
+                <button type="button" class="password-toggle" @click="showPassword = !showPassword">{{ showPassword ? '隐藏' : '显示' }}</button>
+              </div>
+            </div>
+
+            <p class="login-error" v-if="error" role="alert">{{ error }}</p>
+
+            <button type="submit" class="btn btn-primary login-submit" :disabled="submitting">{{ submitting ? '正在验证身份…' : '登录管理员后台' }}</button>
+          </form>
+
+          <div class="login-demo">
+            <div class="login-demo-top">
+              <strong>课堂演示账号</strong>
+              <button type="button" @click="fillDemo">一键填入</button>
+            </div>
+            <p>账号：<code>{{ demoUser }}</code>　密码：<code>{{ demoPass }}</code></p>
+          </div>
+
+          <p class="login-tip">登录有效期 12 小时 · 连续输错 8 次将临时锁定 10 分钟<br>改密方式：设置环境变量 ADMIN_USER / ADMIN_PASSWORD 后重启服务</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom"><div class="container"><p>Web 应用开发Ⅰ · 期末大作业 · 主题③ 眉山乡村特色农产品推介 · © 2026 眉山好物</p></div></div>
+  </footer>
+
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <script src="js/static-demo.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>眉山好物 · 眉山乡村特色农产品推介</title>
+  <meta name="description" content="眉山乡村特色农产品推介：东坡泡菜、东坡肘子、丹棱不知火丑柑、洪雅绿茶、青神竹编等 18 款眉山好物。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== 1. 导航条 ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">🌱</span>
+        <span class="logo-text">眉山好物<small>东坡故里 · 乡村特产</small></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <ul>
+          <li><a href="index.html" class="active">首页</a></li>
+          <li><a href="heritage.html">传统名品</a></li>
+          <li><a href="fruit.html">优势鲜果</a></li>
+          <li><a href="guozihao.html">国字号新品</a></li>
+          <li><a href="brand.html">品牌产业链</a></li>
+          <li><a href="#survey" class="nav-cta">喜好问卷</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== 2. Hero 首屏 ========== -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="hero-badge">🌿 四川 · 眉山 · 乡村特色农产品推介</span>
+          <h1>东坡故里的<span class="hl">好味道</span>，<br>值得被更多人看见</h1>
+          <p class="hero-lead">
+            这里有 <strong class="typer" id="typer" data-words="东坡泡菜|丹棱丑柑|洪雅绿茶|青神竹编|国字号新品">东坡泡菜</strong>，
+            藏着东坡故里的田园香气。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#categories">逛逛好物</a>
+            <a class="btn btn-ghost" href="#survey">填喜好问卷</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>4</dt><dd>特色栏目</dd></div>
+            <div><dt>18</dt><dd>特色好物</dd></div>
+            <div><dt>5</dt><dd>国字号新品</dd></div>
+            <div><dt>1500<small>+</small></dt><dd>年泡菜历史</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-photo">
+            <img src="images/banners/hero.jpg" alt="眉山秋粮稻田真实航拍" fetchpriority="high">
+            <span class="hero-photo-cap">眉山稻田 · 真实航拍</span>
+          </div>
+          <span class="hero-sticker s1">🥬 东坡泡菜</span>
+          <span class="hero-sticker s2">🍊 丹棱丑柑</span>
+          <span class="hero-sticker s3">🍵 洪雅绿茶</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="homeApp" v-cloak>
+    <!-- ========== 3. 四大栏目入口（Vue3 渲染） ========== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">栏目导航</span>
+          <h2 class="sec-title">四大栏目，逛遍眉山好物</h2>
+          <p class="sec-sub">按类别挑，总有一款对你的胃口</p>
+        </div>
+        <div class="cat-grid" id="catGrid">
+          <a class="cat-card" v-for="category in categoryCards" :key="category.key" :href="category.key + '.html'">
+            <span class="cat-emoji">{{ category.emoji }}</span>
+            <h3>{{ category.name }}</h3>
+            <p>{{ category.desc }}</p>
+            <div class="cat-foot">
+              <span>共 {{ category.count }} 款好物</span>
+              <span class="more">进入栏目 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. 本期精选（Vue3 组件渲染） ========== -->
+    <section class="section section-alt" id="featured">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">本期精选</span>
+          <h2 class="sec-title">先尝这四口眉山味</h2>
+          <p class="sec-sub">从千年老味道到当季鲜果，点击卡片查看详情</p>
+        </div>
+        <div class="card-grid" id="featuredGrid">
+          <product-card v-for="product in featuredProducts" :key="product.id" :product="product"></product-card>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 5. 好物背后：产业链故事（静态内容） ========== -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">好物背后</span>
+          <h2 class="sec-title">一颗青菜，如何长成一条产业链</h2>
+          <p class="sec-sub">眉山用“链长制”打通种植、加工到品牌销售的闭环</p>
+        </div>
+        <div class="story-grid">
+          <div class="story-steps reveal">
+            <div class="step">
+              <span class="step-no">01</span>
+              <div>
+                <h3>种得好 · 30 余万亩青菜基地</h3>
+                <p>订单农业连起田间与工厂，规模化种植稳住原料品质。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">02</span>
+              <div>
+                <h3>加工好 · 泡菜与调味品集群</h3>
+                <p>传统工艺遇上现代生产线，川娃子烧椒酱年销突破亿元。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">03</span>
+              <div>
+                <h3>卖得远 · 品牌 + 区域公共品牌</h3>
+                <p>“东坡”品牌与仁寿“仁礼寿香”公共品牌，让好物卖出好价钱。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-card reveal">
+            <h3>链长制带来的变化</h3>
+            <ul class="fact-list">
+              <li><strong>30+ 万亩</strong><span>青菜原料基地支撑泡菜产业</span></li>
+              <li><strong>1 亿元+</strong><span>川娃子烧椒酱年销售额</span></li>
+              <li><strong>5 款</strong><span>2026 全国名特优新农产品</span></li>
+              <li><strong>10000 公顷</strong><span>仁寿春见柑橘种植规模</span></li>
+            </ul>
+            <a class="text-link" href="brand.html">去看「品牌与产业链」栏目 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. 真实影像：央视网眉山报道 ========== -->
+    <section class="section section-alt" id="media">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">影像眉山</span>
+          <h2 class="sec-title">跟着央视镜头，看见好物背后的故事</h2>
+          <p class="sec-sub">真实节目片段，不自动生成、不摆拍替代；点击来源可回央视网核验</p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="video-card reveal">
+            <video controls preload="metadata" poster="images/banners/video-paocai.jpg">
+              <source src="media/video/dongpo-paocai-cctv.mp4" type="video/mp4">
+              你的浏览器不支持视频播放，可点击下方央视网来源观看。
+            </video>
+            <figcaption>
+              <span class="hand-tag">央视网 · 02:13</span>
+              <h3>为什么眉山泡菜叫“东坡泡菜”？</h3>
+              <p>《地理·中国》2025-05-07 节目片段</p>
+              <a href="https://tv.cctv.cn/2025/05/07/VIDE5JsK8xgxcquqjditGlvG250507.shtml" target="_blank" rel="noopener">在央视网查看原视频 ↗</a>
+            </figcaption>
+          </figure>
+
+          <div class="media-side reveal">
+            <a class="media-link" href="https://tv.cctv.cn/2023/05/28/VIDE1lh1Do1sf58UU6nz1UGt230528.shtml" target="_blank" rel="noopener">
+              <img src="images/products/paocai-chain.jpg" alt="眉山东坡区青菜原料基地" loading="lazy">
+              <span><small>央视网 · 焦点访谈</small><strong>小菜“泡”出大产业</strong><b>观看完整报道 ↗</b></span>
+            </a>
+            <a class="media-link" href="https://tv.cctv.cn/2026/04/30/VIDE5mzKUWLtNMS12g9rdA9n260430.shtml" target="_blank" rel="noopener">
+              <img src="images/products/qingshen-zhubian.jpg" alt="青神竹编制作实景" loading="lazy">
+              <span><small>央视网 · 快乐体验</small><strong>走近青神竹编</strong><b>观看完整节目 ↗</b></span>
+            </a>
+            <a class="text-link" href="sources.html">查看全部参考文献与素材来源 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. 喜好小问卷（表单 + 实时统计） ========== -->
+    <section class="section section-alt" id="survey">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">互动问卷</span>
+          <h2 class="sec-title">你的眉山好物喜好是？</h2>
+          <p class="sec-sub">花 20 秒填一填，提交后右侧会实时更新大家的喜好统计</p>
+        </div>
+
+        <div class="survey-grid">
+          <form class="survey-form" id="surveyForm" novalidate @submit.prevent="submitSurvey" @reset.prevent="handleReset">
+            <div class="field">
+              <label for="nickname">你的昵称</label>
+              <input type="text" id="nickname" name="nickname" maxlength="12" autocomplete="off"
+                     placeholder="2–12 个字符，例如：东坡小馋猫" v-model="form.nickname">
+              <p class="field-err" data-err="nickname">{{ errors.nickname || '' }}</p>
+            </div>
+
+            <div class="field">
+              <label :for="showPresetCard ? undefined : 'favorite'">你最喜欢哪款眉山好物？</label>
+              <div class="favorite-preset" v-if="showPresetCard">
+                <img :src="presetImage" :alt="favoritePreset.name + '实拍图'">
+                <div class="favorite-preset-info">
+                  <span class="favorite-preset-badge">✓ 已从详情页自动带入</span>
+                  <strong>{{ favoritePreset.name }}</strong>
+                  <small>{{ favoritePreset.origin }} · {{ favoritePreset.brief }}</small>
+                </div>
+                <button type="button" class="favorite-change" @click="editFavorite">换一款</button>
+              </div>
+              <select v-else id="favorite" name="favorite" v-model="form.favorite">
+                <option value="">— 请选择一款 —</option>
+                <optgroup v-for="group in productGroups" :key="group.key" :label="group.name">
+                  <option v-for="product in group.products" :key="product.id" :value="product.id">{{ product.name }}</option>
+                </optgroup>
+              </select>
+              <p class="field-hint" v-if="showPresetCard">已自动填好你喜欢的好物，不用再选；往下填完其他项提交即可</p>
+              <p class="field-err" data-err="favorite">{{ errors.favorite || '' }}</p>
+            </div>
+
+            <fieldset class="field">
+              <legend>你的口味偏好是？</legend>
+              <div class="pill-group">
+                <label class="pill"><input type="radio" name="taste" value="麻辣酸甜" v-model="form.taste"><span>麻辣酸甜</span></label>
+                <label class="pill"><input type="radio" name="taste" value="清甜多汁" v-model="form.taste"><span>清甜多汁</span></label>
+                <label class="pill"><input type="radio" name="taste" value="茶香回甘" v-model="form.taste"><span>茶香回甘</span></label>
+                <label class="pill"><input type="radio" name="taste" value="软糯香甜" v-model="form.taste"><span>软糯香甜</span></label>
+              </div>
+              <p class="field-err" data-err="taste">{{ errors.taste || '' }}</p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>如果来眉山，你最想体验什么？（可多选）</legend>
+              <div class="pill-group">
+                <label class="pill"><input type="checkbox" name="experience" value="果园采摘" v-model="form.experience"><span>果园采摘</span></label>
+                <label class="pill"><input type="checkbox" name="experience" value="茶园品茗" v-model="form.experience"><span>茶园品茗</span></label>
+                <label class="pill"><input type="checkbox" name="experience" value="竹编研学" v-model="form.experience"><span>竹编研学</span></label>
+                <label class="pill"><input type="checkbox" name="experience" value="泡菜工坊" v-model="form.experience"><span>泡菜工坊</span></label>
+              </div>
+              <p class="field-err" data-err="experience">{{ errors.experience || '' }}</p>
+            </fieldset>
+
+            <div class="field">
+              <label for="email">邮箱（选填，用于接收好物推荐）</label>
+              <input type="email" id="email" name="email" autocomplete="off" placeholder="example@mail.com" v-model="form.email">
+              <p class="field-err" data-err="email">{{ errors.email || '' }}</p>
+            </div>
+
+            <div class="field field-check">
+              <label class="check-line">
+                <input type="checkbox" id="agree" name="agree" v-model="form.agree">
+                <span>我愿意让这份喜好被记录（数据保存在服务器，仅用于课堂统计展示）</span>
+              </label>
+              <p class="field-err" data-err="agree">{{ errors.agree || '' }}</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" :disabled="submitting">{{ submitting ? '正在提交…' : '提交问卷' }}</button>
+              <button type="reset" class="btn btn-ghost">重新填写</button>
+            </div>
+            <p class="form-result" id="formResult" role="status" aria-live="polite" :class="{ ok: formResultOk }">{{ formResult }}</p>
+          </form>
+
+          <aside class="stats-panel" aria-label="实时统计">
+            <h3>大家的喜好 <span class="hand-tag">服务器统计</span></h3>
+            <p class="stats-count" id="statsCount">{{ statsCountText }}</p>
+
+            <div class="stats-block">
+              <h4>人气好物 TOP 3</h4>
+              <ul class="bar-list" id="favStats">
+                <stat-bar v-for="item in stats.topFavorites" :key="item.id" :item="item"></stat-bar>
+                <li class="stats-empty" v-if="!stats.topFavorites.length">暂无数据</li>
+              </ul>
+            </div>
+            <div class="stats-block">
+              <h4>口味偏好</h4>
+              <ul class="bar-list" id="tasteStats">
+                <stat-bar v-for="item in stats.tastes" :key="item.name" :item="item"></stat-bar>
+              </ul>
+            </div>
+            <div class="stats-block">
+              <h4>最想体验</h4>
+              <ul class="bar-list" id="expStats">
+                <stat-bar v-for="item in stats.experiences" :key="item.name" :item="item"></stat-bar>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    </div>
+
+  </main>
+
+  <!-- ========== 7. 页脚 ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🌱</span>
+        <div>
+          <strong>眉山好物</strong>
+          <p>把东坡故里的田园好味道，讲给更多人听。</p>
+          <div class="social-links">
+            <a class="social-btn" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" title="小红书官网" aria-label="前往小红书官网"><span class="social-char">红</span></a>
+            <a class="social-btn" href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" title="微信官网" aria-label="前往微信官网"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 4.2C5.8 4.2 3 6.5 3 9.3c0 1.6.9 3 2.3 4l-.5 1.7 2-1c.7.2 1.5.3 2.3.3h.8c-.2-.5-.3-1-.3-1.5 0-2.7 2.6-4.8 5.8-4.8h.3c-.5-2.2-2.7-3.8-6.3-3.8zm-2 2.6c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm4.1 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zM15.9 9.6c-2.8 0-5 1.8-5 4s2.2 4 5 4c.7 0 1.3-.1 1.9-.3l1.8.8-.5-1.5c1.1-.7 1.8-1.8 1.8-3 0-2.2-2.2-4-5-4zm-1.7 2.2c.4 0 .8.3.8.7s-.4.7-.8.7-.8-.3-.8-.7.4-.7.8-.7zm3.4 0c.4 0 .8.3.8.7s-.4.7-.8.7-.8-.3-.8-.7.4-.7.8-.7z"/></svg></a>
+            <a class="social-btn" href="https://weibo.com/" target="_blank" rel="noopener noreferrer" title="微博官网" aria-label="前往微博官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="10.5" cy="13.8" rx="7.4" ry="5.4" transform="rotate(-14 10.5 13.8)"/><circle cx="10.5" cy="13.8" r="2.2" fill="currentColor" stroke="none"/><path d="M17.2 3.8c2.2.4 3.7 1.8 4 4"/></svg></a>
+            <a class="social-btn" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer" title="抖音官网" aria-label="前往抖音官网"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.2 3h2.4c.2 1.9 1.3 3.3 3.1 3.7v2.4c-1.2 0-2.3-.4-3.2-1v5.8c0 3-2.2 5-4.8 5-2.7 0-4.8-2-4.8-4.5 0-2.6 2.2-4.7 5-4.5v2.5c-1.4-.2-2.7.7-2.7 2 0 1.2 1 2.1 2.5 2.1 1.4 0 2.5-1 2.5-2.5V3z"/></svg></a>
+            <a class="social-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer" title="哔哩哔哩官网" aria-label="前往哔哩哔哩官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5L9.5 6M17 3.5L14.5 6"/><rect x="3" y="6" width="18" height="14" rx="3.5"/><path d="M8.5 10.5v3M15.5 10.5v3"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>逛逛栏目</h4>
+        <a href="heritage.html">地理标志与传统名品</a>
+        <a href="fruit.html">眉山优势鲜果</a>
+        <a href="guozihao.html">2026「国字号」新品</a>
+        <a href="brand.html">品牌与产业链</a>
+      </div>
+      <div class="footer-links">
+        <h4>快速到达</h4>
+        <a href="#categories">四大栏目</a>
+        <a href="#featured">本期精选</a>
+        <a href="#story">好物背后</a>
+        <a href="#survey">喜好问卷</a>
+        <a href="sources.html">资料与素材来源</a>
+          <a href="admin-login.html">管理员入口</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>Web 应用开发Ⅰ · 期末大作业 · 主题③ 眉山乡村特色农产品推介 · © 2026 眉山好物</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
