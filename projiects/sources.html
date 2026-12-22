@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>资料与素材来源 · 眉山好物</title>
+  <meta name="description" content="眉山好物网站的参考文献、央视真实视频和全部图片素材来源。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html">
+        <span class="logo-icon">🌱</span>
+        <span class="logo-text">眉山好物<small>东坡故里 · 乡村特产</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="heritage.html">传统名品</a></li>
+          <li><a href="fruit.html">优势鲜果</a></li>
+          <li><a href="guozihao.html">国字号新品</a></li>
+          <li><a href="brand.html">品牌产业链</a></li>
+          <li><a href="index.html#survey" class="nav-cta">喜好问卷</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sourcesApp" v-cloak>
+    <section class="page-banner sources-banner">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>资料与素材来源</span></p>
+        <div class="banner-inner">
+          <span class="banner-emoji">📚</span>
+          <div>
+            <h1>资料与素材来源</h1>
+            <p>真实图片、真实视频、可核验资料；所有外部来源均可点击查看原始内容</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section source-intro">
+      <div class="container source-notes">
+        <div class="source-note">
+          <strong>使用说明</strong>
+          <p>本站为《Web 应用开发Ⅰ》课程学习作品，仅用于课堂展示，不用于商业经营。图片与视频版权归原拍摄者、发布机构所有；本站保存的是压缩学习副本，并在下方逐项标明出处。产品资料以课程提供材料为基础，结合下列公开报道核对整理。</p>
+        </div>
+        <div class="source-note">
+          <strong>技术实现：Vue 3 + Node.js（Express）+ Python 分析</strong>
+          <p>产品卡片、搜索、详情、来源清单和问卷均由 Vue3 响应式渲染；问卷通过 fetch 调用 /api/survey 接口并保存在服务器。<br>后端检测：<span id="backendStatus">{{ backendInfo }}</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="references">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">文字资料</span>
+          <h2 class="sec-title">参考文献与公开报道</h2>
+          <p class="sec-sub">优先采用政府网站、央视网和主流新闻机构资料</p>
+        </div>
+        <ol class="reference-list" id="referenceList">
+          <li class="reference-item reveal" v-for="(reference, index) in references" :key="reference.url">
+            <span class="reference-no">{{ referenceNumber(index) }}</span>
+            <div>
+              <h3><a :href="reference.url" target="_blank" rel="noopener">{{ reference.title }}</a></h3>
+              <p class="reference-meta">{{ reference.author }} · {{ reference.date }}</p>
+              <p>{{ reference.use }}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="sourceMedia">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">真实影像</span>
+          <h2 class="sec-title">视频资料</h2>
+          <p class="sec-sub">首页第一段为央视节目本地学习副本，其余视频跳转央视网原页播放</p>
+        </div>
+        <div class="source-media-list" id="sourceMediaList">
+          <a class="source-media-item reveal" v-for="media in mediaList" :key="media.id" :href="media.url" target="_blank" rel="noopener">
+            <img :src="media.poster" :alt="media.title" loading="lazy">
+            <span><strong>{{ media.title }}</strong><small>{{ media.source }} · {{ media.date }} · {{ media.duration }}</small></span>
+            <b>↗</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="modelCredits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">三维素材</span>
+          <h2 class="sec-title">3D 模型清单与许可证</h2>
+          <p class="sec-sub">3 个模型均来自 Poly Haven，采用 CC0 许可；仅在对应详情页由用户主动切换“3D 参考”后按需加载</p>
+        </div>
+        <ul class="credit-grid">
+          <li class="credit-item credit-text reveal" v-for="item in modelCredits" :key="item.id">
+            <div>
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.author }} · {{ item.license }}</small>
+              <small>{{ item.note }}</small>
+              <a :href="item.url" target="_blank" rel="noopener">查看 Poly Haven 原模型与授权 ↗</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="imageCredits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="sec-tag">真实照片</span>
+          <h2 class="sec-title">图片素材清单</h2>
+          <p class="sec-sub">18 款产品图、首页横幅与视频封面，均可点击来源核验</p>
+        </div>
+        <ul class="credit-grid" id="imageCreditList">
+          <li class="credit-item reveal" v-for="item in productCredits" :key="item.id">
+            <img :src="item.image" :alt="item.name" loading="lazy">
+            <div><strong>{{ item.name }}</strong><a :href="item.credit.url" target="_blank" rel="noopener">{{ item.credit.label }}</a></div>
+          </li>
+          <li class="credit-item credit-text reveal" v-for="item in pageCredits" :key="item.name">
+            <div><strong>{{ item.name }}</strong><a :href="item.url" target="_blank" rel="noopener">{{ item.label }}</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="buyLinks">
+      <div class="container">
+        <div class="section-head">
+          <span class="sec-tag">外部跳转</span>
+          <h2 class="sec-title">详情页购买 / 官网按钮说明</h2>
+          <p class="sec-sub">18 款好物的跳转按钮均经过电脑端浏览器实测免登录可打开；按钮文字与下方小字已如实注明是品牌官网、运营方官网、第三方购买页、产地货源列表还是商品比价页，非官方专店或相近品种均已特别标注。</p>
+        </div>
+        <ul class="credit-grid">
+          <li class="credit-item credit-text"><div><strong>品牌 / 运营方官网（展示站，非在线商城）</strong><a href="https://www.jxjfood.com/" target="_blank" rel="noopener">吉香居官网 ↗</a><a href="https://www.msgtjt.cn/" target="_blank" rel="noopener">眉山兴眉投资集团官网 ↗</a></div></li>
+          <li class="credit-item credit-text"><div><strong>第三方购买与产地货源平台</strong><a href="https://shop44724257.m.youzan.com/wscgoods/detail/1yfgtjr2y85q55m" target="_blank" rel="noopener">有赞 · 黄老五食品旗舰店（柠檬不知火）↗</a><a href="https://www.cnhnb.com/" target="_blank" rel="noopener">惠农网（单品页与产地货源列表）↗</a></div></li>
+          <li class="credit-item credit-text"><div><strong>商品百科与比价参考（非官方商城）</strong><a href="https://wiki.smzdm.com/p/nzr97v9/" target="_blank" rel="noopener">什么值得买 · 眉州东坡东坡肘子 750g ↗</a></div></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">🌱</span>
+        <div><strong>眉山好物</strong><p>把东坡故里的田园好味道，讲给更多人听。</p>
+          <div class="social-links">
+            <a class="social-btn" href="https://www.xiaohongshu.com/" target="_blank" rel="noopener noreferrer" title="小红书官网" aria-label="前往小红书官网"><span class="social-char">红</span></a>
+            <a class="social-btn" href="https://weixin.qq.com/" target="_blank" rel="noopener noreferrer" title="微信官网" aria-label="前往微信官网"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 4.2C5.8 4.2 3 6.5 3 9.3c0 1.6.9 3 2.3 4l-.5 1.7 2-1c.7.2 1.5.3 2.3.3h.8c-.2-.5-.3-1-.3-1.5 0-2.7 2.6-4.8 5.8-4.8h.3c-.5-2.2-2.7-3.8-6.3-3.8zm-2 2.6c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zm4.1 0c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9zM15.9 9.6c-2.8 0-5 1.8-5 4s2.2 4 5 4c.7 0 1.3-.1 1.9-.3l1.8.8-.5-1.5c1.1-.7 1.8-1.8 1.8-3 0-2.2-2.2-4-5-4zm-1.7 2.2c.4 0 .8.3.8.7s-.4.7-.8.7-.8-.3-.8-.7.4-.7.8-.7zm3.4 0c.4 0 .8.3.8.7s-.4.7-.8.7-.8-.3-.8-.7.4-.7.8-.7z"/></svg></a>
+            <a class="social-btn" href="https://weibo.com/" target="_blank" rel="noopener noreferrer" title="微博官网" aria-label="前往微博官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="10.5" cy="13.8" rx="7.4" ry="5.4" transform="rotate(-14 10.5 13.8)"/><circle cx="10.5" cy="13.8" r="2.2" fill="currentColor" stroke="none"/><path d="M17.2 3.8c2.2.4 3.7 1.8 4 4"/></svg></a>
+            <a class="social-btn" href="https://www.douyin.com/" target="_blank" rel="noopener noreferrer" title="抖音官网" aria-label="前往抖音官网"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.2 3h2.4c.2 1.9 1.3 3.3 3.1 3.7v2.4c-1.2 0-2.3-.4-3.2-1v5.8c0 3-2.2 5-4.8 5-2.7 0-4.8-2-4.8-4.5 0-2.6 2.2-4.7 5-4.5v2.5c-1.4-.2-2.7.7-2.7 2 0 1.2 1 2.1 2.5 2.1 1.4 0 2.5-1 2.5-2.5V3z"/></svg></a>
+            <a class="social-btn" href="https://www.bilibili.com/" target="_blank" rel="noopener noreferrer" title="哔哩哔哩官网" aria-label="前往哔哩哔哩官网"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5L9.5 6M17 3.5L14.5 6"/><rect x="3" y="6" width="18" height="14" rx="3.5"/><path d="M8.5 10.5v3M15.5 10.5v3"/></svg></a>
+          </div></div>
+      </div>
+      <div class="footer-links">
+        <h4>逛逛栏目</h4>
+        <a href="heritage.html">地理标志与传统名品</a>
+        <a href="fruit.html">眉山优势鲜果</a>
+        <a href="guozihao.html">2026「国字号」新品</a>
+        <a href="brand.html">品牌与产业链</a>
+      </div>
+      <div class="footer-links">
+        <h4>快速到达</h4>
+        <a href="index.html#categories">四大栏目</a>
+        <a href="index.html#media">真实影像</a>
+        <a href="index.html#survey">喜好问卷</a>
+        <a href="sources.html">资料与素材来源</a>
+          <a href="admin.html">管理员入口</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>Web 应用开发Ⅰ · 期末大作业 · 主题③ 眉山乡村特色农产品推介 · © 2026 眉山好物</p></div></div>
+  </footer>
+
+  <button id="topBtn" title="回到顶部" aria-label="回到顶部">↑</button>
+  <script src="js/data.js"></script>
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sources.js"></script>
+</body>
+</html>

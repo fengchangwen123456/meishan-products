@@ -1,0 +1,182 @@
+[
+  {
+    "id": "dongpo-paocai",
+    "name": "东坡泡菜",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市东坡区",
+    "season": "全年 · 四季皆宜",
+    "emoji": "🥬"
+  },
+  {
+    "id": "dongpo-zhouzi",
+    "name": "东坡肘子",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市东坡区",
+    "season": "全年 · 宴席常客",
+    "emoji": "🍖"
+  },
+  {
+    "id": "hongya-lvcha",
+    "name": "洪雅绿茶",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市洪雅县",
+    "season": "春茶 3–5 月最佳",
+    "emoji": "🍵"
+  },
+  {
+    "id": "yalian",
+    "name": "雅连（黄连）",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市洪雅县",
+    "season": "高山多年生 · 采挖周期长",
+    "emoji": "🌿"
+  },
+  {
+    "id": "renshou-zhimagao",
+    "name": "仁寿芝麻糕",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市仁寿县",
+    "season": "全年 · 伴手礼佳选",
+    "emoji": "🍰"
+  },
+  {
+    "id": "wengong-pipa",
+    "name": "文宫枇杷",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市仁寿县文宫镇",
+    "season": "4–5 月",
+    "emoji": "🍑"
+  },
+  {
+    "id": "qingshen-zhubian",
+    "name": "青神竹编",
+    "category": "heritage",
+    "categoryName": "地理标志与传统名品",
+    "categoryShort": "传统名品",
+    "origin": "眉山市青神县",
+    "season": "全年 · 手作好礼",
+    "emoji": "🧺"
+  },
+  {
+    "id": "danling-buzhihuo",
+    "name": "丹棱不知火丑柑",
+    "category": "fruit",
+    "categoryName": "眉山优势鲜果",
+    "categoryShort": "优势鲜果",
+    "origin": "眉山市丹棱县",
+    "season": "3–4 月上市",
+    "emoji": "🍊"
+  },
+  {
+    "id": "meishan-qicheng",
+    "name": "眉山脐橙",
+    "category": "fruit",
+    "categoryName": "眉山优势鲜果",
+    "categoryShort": "优势鲜果",
+    "origin": "眉山市",
+    "season": "冬季 11 月 – 次年 1 月",
+    "emoji": "🍊"
+  },
+  {
+    "id": "renshou-aiyuan",
+    "name": "仁寿爱媛柑橘",
+    "category": "guozihao",
+    "categoryName": "2026「国字号」新品",
+    "categoryShort": "国字号新品",
+    "origin": "眉山市仁寿县",
+    "season": "10–12 月",
+    "emoji": "🍊"
+  },
+  {
+    "id": "renshou-chunjian",
+    "name": "仁寿春见柑橘",
+    "category": "guozihao",
+    "categoryName": "2026「国字号」新品",
+    "categoryShort": "国字号新品",
+    "origin": "眉山市仁寿县",
+    "season": "12 月 – 次年 2 月",
+    "emoji": "🍊"
+  },
+  {
+    "id": "qingshen-nanguagan",
+    "name": "青神南瓜柑",
+    "category": "guozihao",
+    "categoryName": "2026「国字号」新品",
+    "categoryShort": "国字号新品",
+    "origin": "眉山市青神县",
+    "season": "冬季应季",
+    "emoji": "🎃"
+  },
+  {
+    "id": "qingshen-ningmenggan",
+    "name": "青神柠檬柑",
+    "category": "guozihao",
+    "categoryName": "2026「国字号」新品",
+    "categoryShort": "国字号新品",
+    "origin": "眉山市青神县",
+    "season": "冬季应季",
+    "emoji": "🍋"
+  },
+  {
+    "id": "hanyang-huasheng",
+    "name": "汉阳花生",
+    "category": "guozihao",
+    "categoryName": "2026「国字号」新品",
+    "categoryShort": "国字号新品",
+    "origin": "眉山市青神县汉阳镇",
+    "season": "秋季收获 · 全年可食",
+    "emoji": "🥜"
+  },
+  {
+    "id": "dongpo-dami",
+    "name": "东坡大米",
+    "category": "brand",
+    "categoryName": "品牌与产业链",
+    "categoryShort": "品牌产业链",
+    "origin": "眉山市",
+    "season": "全年 · 新米秋季上市",
+    "emoji": "🍚"
+  },
+  {
+    "id": "chuanwazi-shaojiaojiang",
+    "name": "川娃子烧椒酱",
+    "category": "brand",
+    "categoryName": "品牌与产业链",
+    "categoryShort": "品牌产业链",
+    "origin": "眉山市",
+    "season": "全年 · 下饭神器",
+    "emoji": "🌶️"
+  },
+  {
+    "id": "renli-shouxiang",
+    "name": "仁礼寿香",
+    "category": "brand",
+    "categoryName": "品牌与产业链",
+    "categoryShort": "品牌产业链",
+    "origin": "眉山市仁寿县",
+    "season": "全年 · 伴手礼集合",
+    "emoji": "🎁"
+  },
+  {
+    "id": "paocai-chain",
+    "name": "东坡泡菜产业链",
+    "category": "brand",
+    "categoryName": "品牌与产业链",
+    "categoryShort": "品牌产业链",
+    "origin": "眉山市",
+    "season": "全年",
+    "emoji": "🔗"
+  }
+]

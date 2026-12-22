@@ -1,0 +1,11 @@
+node_modules/
+dist-pages/
+
+# 真实问卷含未脱敏邮箱与昵称，仅保留在本地，不上传公开仓库
+analysis/survey.json
+analysis/survey.json.tmp
+analysis/report.html
+
+*.log
+.DS_Store
+Thumbs.db
