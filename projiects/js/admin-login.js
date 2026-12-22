@@ -6,9 +6,7 @@ Vue.createApp({
       password: '',
       showPassword: false,
       submitting: false,
-      error: '',
-      demoUser: 'admin',
-      demoPass: 'ms123456'
+      error: ''
     };
   },
   computed: {
@@ -21,11 +19,6 @@ Vue.createApp({
     }
   },
   methods: {
-    fillDemo() {
-      this.username = this.demoUser;
-      this.password = this.demoPass;
-      this.error = '';
-    },
     async submitLogin() {
       this.error = '';
       if (!this.username.trim() || !this.password) {

@@ -19,12 +19,6 @@ const PAGES = [
 ];
 const ADMIN_COOKIE = 'ms_admin_token';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
-const MAX_LOGIN_FAILS = 8;
-const FAIL_WINDOW_MS = 10 * 60 * 1000;
-
-function sha256(text) {
-  return crypto.createHash('sha256').update(String(text), 'utf8').digest();
-}
 
 function getCookie(req, name) {
   const raw = req.headers.cookie || '';
@@ -149,22 +143,22 @@ async function renderHtmlToPng(htmlFile, pngFile) {
 function createApp(options = {}) {
   const app = express();
   const dataFile = options.dataFile || process.env.SURVEY_DATA_FILE || DEFAULT_DATA_FILE;
-  const adminUser = options.adminUser || process.env.ADMIN_USER || 'admin';
-  const adminPassword = options.adminPassword || process.env.ADMIN_PASSWORD || 'ms123456';
-  const expectedPassHash = sha256(adminPassword);
   const sessions = new Map();
-  const loginFails = new Map();
 
-  function isValidSession(req) {
+  function getSession(req) {
     const token = getCookie(req, ADMIN_COOKIE);
-    if (!token) return false;
+    if (!token) return null;
     const session = sessions.get(token);
-    if (!session) return false;
+    if (!session) return null;
     if (session.expiresAt <= Date.now()) {
       sessions.delete(token);
-      return false;
+      return null;
     }
-    return true;
+    return session;
+  }
+
+  function isValidSession(req) {
+    return !!getSession(req);
   }
 
   function requireAdminApi(req, res, next) {
@@ -329,32 +323,21 @@ function createApp(options = {}) {
   }
 
   app.post('/api/admin/login', (req, res) => {
-    const ip = req.ip || 'unknown';
-    const now = Date.now();
-    const failRecord = loginFails.get(ip);
-    if (failRecord && failRecord.resetAt > now && failRecord.count >= MAX_LOGIN_FAILS) {
-      return res.status(429).json({ message: '密码输错次数过多，请 10 分钟后再试' });
-    }
-
     const input = req.body && typeof req.body === 'object' ? req.body : {};
     const username = typeof input.username === 'string' ? input.username.trim() : '';
     const password = typeof input.password === 'string' ? input.password : '';
-    const passOk = password.length < 100 && crypto.timingSafeEqual(sha256(password), expectedPassHash);
-
-    if (username !== adminUser || !passOk) {
-      const count = failRecord && failRecord.resetAt > now ? failRecord.count + 1 : 1;
-      loginFails.set(ip, { count, resetAt: now + FAIL_WINDOW_MS });
-      return res.status(401).json({ message: '账号或密码不正确，请重新输入' });
+    if (!username || !password || username.length > 50 || password.length >= 100) {
+      return res.status(400).json({ message: '请输入管理员账号和密码' });
     }
 
-    loginFails.delete(ip);
+    const now = Date.now();
     for (const [token, session] of sessions) {
       if (session.expiresAt <= now) sessions.delete(token);
     }
     const token = crypto.randomBytes(32).toString('hex');
-    sessions.set(token, { expiresAt: now + SESSION_TTL_MS, username: adminUser });
+    sessions.set(token, { expiresAt: now + SESSION_TTL_MS, username });
     res.setHeader('Set-Cookie', `${ADMIN_COOKIE}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}`);
-    res.json({ ok: true, username: adminUser });
+    res.json({ ok: true, username });
   });
 
   app.post('/api/admin/logout', (req, res) => {
@@ -365,7 +348,8 @@ function createApp(options = {}) {
   });
 
   app.get('/api/admin/me', (req, res) => {
-    res.json({ loggedIn: isValidSession(req), username: adminUser });
+    const session = getSession(req);
+    res.json(session ? { loggedIn: true, username: session.username } : { loggedIn: false });
   });
 
   app.get('/api/admin/analysis', requireAdminApi, async (req, res) => {

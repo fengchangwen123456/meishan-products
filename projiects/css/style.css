@@ -1078,24 +1078,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   background: #fdece8; color: #b54335; font-size: 13px; line-height: 1.5;
 }
 .login-submit { width: 100%; justify-content: center; margin-top: 4px; }
-.login-demo {
-  margin-top: 20px; padding: 13px 15px; border-radius: 14px;
-  background: #f4f9f1; border: 1px dashed #b7d8b5;
-}
-.login-demo-top { display: flex; align-items: center; justify-content: space-between; }
-.login-demo-top strong { font-size: 13px; color: #2f6e3d; }
-.login-demo-top button {
-  padding: 4px 11px; border: 1px solid #9cc99c; border-radius: 99px;
-  background: #fff; color: #2f7a45; font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.login-demo-top button:hover { background: #e8f5e4; }
-.login-demo p { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
-.login-demo code {
-  padding: 2px 8px; border-radius: 6px; background: #fff; color: #245f34;
-  font-family: Consolas, monospace; font-weight: 700;
-}
-.login-tip { margin: 14px 0 0; text-align: center; font-size: 11.5px; line-height: 1.7; color: var(--ink-soft); }
-
 @media (max-width: 560px) {
   .login-section { padding: 28px 0 44px; }
   .login-card { padding: 24px 20px 20px; border-radius: 20px; }
