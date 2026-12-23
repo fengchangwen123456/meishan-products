@@ -7,9 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'projiects');
 const OUT = path.join(ROOT, 'dist-pages');
 
-const STATIC_NOTE = 'GitHub Pages 为纯静态展示版：实时票数统计需在电脑本地运行 npm start 查看，线上不展示模拟数据';
-const SUBMIT_NOTE = '当前为 GitHub Pages 静态展示网站，不接收在线问卷提交（你的填写不会被发送或保存）。完整的问卷提交、服务器存储与 Python 统计请在电脑本地运行 npm start 后通过 http://localhost:3000 体验。';
-const BACKEND_NOTE = '当前为 GitHub Pages 纯静态展示版，未连接本地 Node 后端（问卷存储与 Python 分析后台请通过 npm start 在本地运行）';
+const BACKEND_NOTE = 'GitHub Pages 线上版：问卷提交与喜好统计已通过云端数据库运行；本机 Node 服务与 Python 分析后台请在电脑本地运行 npm start 体验';
 
 function replaceOnce(text, from, to, label) {
   const count = text.split(from).length - 1;
@@ -31,16 +29,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 copyDir(SRC, OUT);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '', 'utf8');
 
-// 1. 首页问卷：静态模式下不发起提交、右侧统计栏显示诚实说明（不放假数据）
-let mainJs = fs.readFileSync(path.join(OUT, 'js/main.js'), 'utf8');
-mainJs = replaceOnce(mainJs, '暂时连不上统计接口，请通过 npm start 启动网站', STATIC_NOTE, 'statsMessage');
-mainJs = replaceOnce(
-  mainJs,
-  '    async submitSurvey() {',
-  `    async submitSurvey() {\n      if (window.MS_STATIC_PAGES) {\n        this.errors = {};\n        this.formResult = ${JSON.stringify(SUBMIT_NOTE)};\n        this.formResultOk = false;\n        return;\n      }`,
-  'submitSurvey guard'
-);
-fs.writeFileSync(path.join(OUT, 'js/main.js'), mainJs, 'utf8');
+// 1. 首页问卷：main.js 已原生支持静态模式下走 Supabase 云端数据库提交与读取汇总统计，无需改包
 
 // 2. 资料与来源页：后端检测栏直接显示静态说明，不去请求 /api/health
 let sourcesJs = fs.readFileSync(path.join(OUT, 'js/sources.js'), 'utf8');

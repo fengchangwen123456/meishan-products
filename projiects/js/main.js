@@ -66,7 +66,7 @@ const homeApp = Vue.createApp({
       },
       errors: {},
       stats: { total: 0, topFavorites: [], tastes: [], experiences: [] },
-      statsMessage: '正在从服务器读取统计…',
+      statsMessage: '正在读取喜好统计…',
       submitting: false,
       formResult: '',
       formResultOk: false,
@@ -146,14 +146,25 @@ const homeApp = Vue.createApp({
       if (!form.agree) errors.agree = '需要勾选同意才能提交哦';
       return errors;
     },
+    cloudSurveyConfig() {
+      const cfg = window.MS_CLOUD_CONFIG;
+      return window.MS_STATIC_PAGES && cfg && cfg.url && cfg.anonKey ? cfg : null;
+    },
     async loadStats() {
+      const cloud = this.cloudSurveyConfig();
       try {
-        const response = await fetch('/api/survey', { cache: 'no-store' });
+        const response = cloud
+          ? await fetch(`${cloud.url}/rest/v1/rpc/survey_stats`, {
+              method: 'POST',
+              headers: { apikey: cloud.anonKey, Authorization: `Bearer ${cloud.anonKey}`, 'Content-Type': 'application/json' },
+              body: '{}'
+            })
+          : await fetch('/api/survey', { cache: 'no-store' });
         if (!response.ok) throw new Error('stats request failed');
         this.stats = await response.json();
         this.statsMessage = '';
       } catch (error) {
-        this.statsMessage = '暂时连不上统计接口，请通过 npm start 启动网站';
+        this.statsMessage = cloud ? '云端统计暂时加载失败，稍后会自动重试' : '暂时连不上统计接口，请通过 npm start 启动网站';
       }
     },
     async submitSurvey() {
@@ -166,6 +177,39 @@ const homeApp = Vue.createApp({
       }
 
       this.submitting = true;
+      const cloud = this.cloudSurveyConfig();
+      if (cloud) {
+        try {
+          const nickname = this.form.nickname.trim();
+          const response = await fetch(`${cloud.url}/rest/v1/survey_responses`, {
+            method: 'POST',
+            headers: {
+              apikey: cloud.anonKey,
+              Authorization: `Bearer ${cloud.anonKey}`,
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({
+              nickname,
+              favorite: this.form.favorite,
+              taste: this.form.taste,
+              experience: [...new Set(this.form.experience)],
+              email: this.form.email.trim()
+            })
+          });
+          if (!response.ok) throw new Error('cloud submit failed');
+          await this.loadStats();
+          this.clearForm();
+          this.formResult = `提交成功！谢谢你，${nickname}，数据已保存到云端数据库，统计已实时更新 ✨`;
+          this.formResultOk = true;
+        } catch (error) {
+          this.formResult = '云端网络有点慢，提交没有成功，请稍后再试一次';
+          this.formResultOk = false;
+        } finally {
+          this.submitting = false;
+        }
+        return;
+      }
       try {
         const payload = {
           ...this.form,
