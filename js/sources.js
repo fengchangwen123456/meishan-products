@@ -5,7 +5,7 @@ Vue.createApp({
       mediaList: MEDIA,
       products: PRODUCTS,
       modelCredits: MODEL_CREDITS,
-      backendInfo: "当前为 GitHub Pages 纯静态展示版，未连接本地 Node 后端（问卷存储与 Python 分析后台请通过 npm start 在本地运行）"
+      backendInfo: "GitHub Pages 线上版：问卷提交与喜好统计已通过云端数据库运行；本机 Node 服务与 Python 分析后台请在电脑本地运行 npm start 体验"
     };
   },
   computed: {
@@ -32,9 +32,9 @@ Vue.createApp({
       const result = await response.json();
       this.backendInfo = response.ok && result.ok
         ? `连接正常 · 前端 ${result.frontend} / 后端 ${result.backend}`
-        : "当前为 GitHub Pages 纯静态展示版，未连接本地 Node 后端（问卷存储与 Python 分析后台请通过 npm start 在本地运行）";
+        : "GitHub Pages 线上版：问卷提交与喜好统计已通过云端数据库运行；本机 Node 服务与 Python 分析后台请在电脑本地运行 npm start 体验";
     } catch (error) {
-      this.backendInfo = "当前为 GitHub Pages 纯静态展示版，未连接本地 Node 后端（问卷存储与 Python 分析后台请通过 npm start 在本地运行）";
+      this.backendInfo = "GitHub Pages 线上版：问卷提交与喜好统计已通过云端数据库运行；本机 Node 服务与 Python 分析后台请在电脑本地运行 npm start 体验";
     }
     this.$nextTick(initReveal);
   }
